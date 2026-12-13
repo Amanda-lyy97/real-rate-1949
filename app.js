@@ -1112,11 +1112,11 @@
     ).join('');
 
     const rows = [
-      ['CPI 同比', '国家统计局年度/月度数据；1950—1985 部分为 World Bank 与历史估算补齐', [['2026-10 CPI 公告', 'https://www.stats.gov.cn/sj/zxfb/202611/t20261109_1965795.html'], ['World Bank CPI', 'https://data.worldbank.org/indicator/FP.CPI.TOTL?locations=CN']], '1950—2026'],
-      ['70 城房价', '国家统计局 70 城新建商品住宅销售价格指数；1987—2010 为年度均价估算', [['NBS 月度数据', 'https://www.stats.gov.cn/sj/zxfb/'], ['NBS 统计年鉴', 'https://www.stats.gov.cn/sj/ndsj/']], '1987—2026'],
-      ['M2 同比', '中国人民银行金融统计；2000—2007 月度为年度增速估算；长序列拼接 GMD', [['PBOC 金融统计', 'http://www.pbc.gov.cn/diaochatongjisi/116219/116319/index.html'], ['Global Macro Database', 'https://www.globalmacrodata.com/']], '1990—2026'],
+      ['CPI 同比', '国家统计局年度/月度数据；1950—1985 部分为 World Bank 与历史估算补齐', [['2026-11 CPI 公告', 'https://www.stats.gov.cn/sj/zxfbhjd/202612/t20261209_1966050.html'], ['World Bank CPI', 'https://data.worldbank.org/indicator/FP.CPI.TOTL?locations=CN']], '1950—2026'],
+      ['70 城房价', '国家统计局 70 城新建商品住宅销售价格指数；2026年11月通常15日发布，当前最新为10月；1987—2010 为年度均价估算', [['NBS 月度数据', 'https://www.stats.gov.cn/sj/zxfb/'], ['NBS 统计年鉴', 'https://www.stats.gov.cn/sj/ndsj/']], '1987—2026'],
+      ['M2 同比', '中国人民银行金融统计；2026年11月报告待发布，最新官方为10月7.1%；2000—2007 月度为年度增速估算', [['PBOC 金融统计', 'http://www.pbc.gov.cn/diaochatongjisi/116219/116319/index.html'], ['Global Macro Database', 'https://www.globalmacrodata.com/']], '1990—2026'],
       ['GDP 同比', '国家统计局季度/年度核算；长期序列由 World Bank 补齐', [['NBS 年度数据', 'https://www.stats.gov.cn/sj/ndsj/'], ['World Bank GDP', 'https://data.worldbank.org/indicator/NY.GDP.MKTP.KD.ZG?locations=CN']], '1950—2026'],
-      ['一年期定存', 'PBOC 基准利率历史；2015 年后取主要银行一年期挂牌利率（当前 0.95%）', [['PBOC 利率历史', 'http://www.pbc.gov.cn/zhengcehuobisi/125207/125213/125440/125838/125888/index.html']], '1950—2026'],
+      ['一年期定存', 'PBOC 一年期基准 1.50%；五大行 2025-05 起挂牌 0.95%，邮储 0.98%', [['PBOC 利率历史', 'http://www.pbc.gov.cn/zhengcehuobisi/125207/125213/125440/125838/125888/index.html'], ['经济参考报 2026-09-22', 'http://jjckb.xinhuanet.com/20260922/cf6475d6e8a047e88c218b02c7277cf1/c.html']], '1950—2026'],
       ['平均工资', '国家统计局城镇非私营单位就业人员年平均工资；2026 为估算', [['2025 年平均工资公告', 'https://www.stats.gov.cn/sj/zxfb/202605/t20260515_1963707.html']], '1950—2026'],
       ['大米 / 猪肉 / 居民用电', '国家统计局历年《中国统计年鉴》及地方价格资料；长周期零售价为整理/估算', [['NBS 统计年鉴', 'https://www.stats.gov.cn/sj/ndsj/']], '1950—2026'],
       ['每日金油比', '黄金现货用 Gold API；WTI 用 CNBC 最近价；GitHub Actions 每日更新 daily_market.json', [['Gold API', 'https://gold-api.com/'], ['CNBC WTI', 'https://www.cnbc.com/quotes/@CL.1']], '每日'],
@@ -1137,6 +1137,20 @@
       '<div class="source-mobile-card"><div class="sm-head"><b>' + r[0] + '</b><span>' + r[3] + '</span></div>' +
       '<p>' + r[1] + '</p>' +
       '<div class="sm-links">' + (r[2].length ? r[2].map(l => '<a href="' + l[1] + '" target="_blank" rel="noopener noreferrer">' + l[0] + ' ↗</a>').join('') : '<span>计算值</span>') + '</div></div>'
+    ).join('');
+
+    const m = latestMonth();
+    const latest = [
+      ['CPI · 2026-11', fmtSigned(m.cpi, 1), '国家统计局', 'https://www.stats.gov.cn/sj/zxfbhjd/202612/t20261209_1966050.html'],
+      ['一年期定存', fmt(m.dep, 2) + '%', '五大行挂牌', 'http://jjckb.xinhuanet.com/20260922/cf6475d6e8a047e88c218b02c7277cf1/c.html'],
+      ['M2 · 2026-10', fmtSigned(m.m2, 1) + '%', 'PBOC（11月待发布）', 'http://www.pbc.gov.cn/goutongjiaoliu/113456/113469/2026111315073060062/index.html'],
+      ['GDP · 三季度', fmtSigned(m.gdp, 1) + '%', '国家统计局', 'https://www.stats.gov.cn/sj/zxfbhjd/202610/t20261019_1965647.html'],
+      ['70城房价 · 2026-10', fmtSigned(m.house, 1) + '%', '国家统计局（11月待发布）', 'https://www.stats.gov.cn/sj/zxfb/202611/t20261116_1965836.html'],
+      ['实质利率 · 2026-11', fmtSigned(m.doubleReal, 2) + '%', '计算值 · 《通论》口径', '#formula'],
+    ];
+    const lg = $('#latestSourceGrid');
+    if (lg) lg.innerHTML = latest.map(x =>
+      '<div class="latest-source-item"><span>' + x[0] + '</span><b>' + x[1] + '</b><a href="' + x[3] + '" target="_blank" rel="noopener noreferrer">' + x[2] + ' ↗</a></div>'
     ).join('');
   }
 
