@@ -25,11 +25,14 @@ jobs:
           cache: pip
       - run: pip install -r requirements.txt
       - name: Fetch official data and rebuild
+        continue-on-error: true
         run: python update_official.py
       - name: Fetch daily gold and WTI
+        if: always()
         continue-on-error: true
         run: python update_daily.py
       - name: Commit changes
+        if: always()
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
