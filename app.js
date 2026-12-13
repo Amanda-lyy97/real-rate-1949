@@ -1143,10 +1143,10 @@
     const latest = [
       ['CPI · 2026-11', fmtSigned(m.cpi, 1), '国家统计局', 'https://www.stats.gov.cn/sj/zxfbhjd/202612/t20261209_1966050.html'],
       ['一年期定存', fmt(m.dep, 2) + '%', '五大行挂牌', 'http://jjckb.xinhuanet.com/20260922/cf6475d6e8a047e88c218b02c7277cf1/c.html'],
-      ['M2 · 2026-10', fmtSigned(m.m2, 1) + '%', 'PBOC（11月待发布）', 'http://www.pbc.gov.cn/goutongjiaoliu/113456/113469/2026111315073060062/index.html'],
-      ['GDP · 三季度', fmtSigned(m.gdp, 1) + '%', '国家统计局', 'https://www.stats.gov.cn/sj/zxfbhjd/202610/t20261019_1965647.html'],
-      ['70城房价 · 2026-10', fmtSigned(m.house, 1) + '%', '国家统计局（11月待发布）', 'https://www.stats.gov.cn/sj/zxfb/202611/t20261116_1965836.html'],
-      ['实质利率 · 2026-11', fmtSigned(m.doubleReal, 2) + '%', '计算值 · 《通论》口径', '#formula'],
+      ['M2 · 2026-10', fmtSigned(m.m2, 1), 'PBOC（11月待发布）', 'http://www.pbc.gov.cn/goutongjiaoliu/113456/113469/2026111315073060062/index.html'],
+      ['GDP · 三季度', fmtSigned(m.gdp, 1), '国家统计局', 'https://www.stats.gov.cn/sj/zxfbhjd/202610/t20261019_1965647.html'],
+      ['70城房价 · 2026-10', fmtSigned(m.house, 2), '国家统计局（11月待发布）', 'https://www.stats.gov.cn/sj/zxfb/202611/t20261116_1965836.html'],
+      ['实质利率 · 2026-11', fmtSigned(m.doubleReal, 2), '计算值 · 《通论》口径', '#formula'],
     ];
     const lg = $('#latestSourceGrid');
     if (lg) lg.innerHTML = latest.map(x =>
