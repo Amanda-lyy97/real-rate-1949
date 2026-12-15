@@ -1,45 +1,44 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-13T12:46:05.565411+00:00",
+  "updatedAt": "2026-12-15T02:38:13.094028+00:00",
   "latestMonth": "2026-11",
   "year": 2026,
   "monthly": {
     "ym": "2026-11",
     "cpi": 0.6,
-    "house": -3.05,
+    "house": -2.8499999999999943,
     "m2": 7.1,
-    "m2Level": 359.06,
+    "m2Level": 361.04,
     "gdp": 4.6,
     "gdpPeriod": "2026年三季度",
     "dep": 0.95,
     "officialDep": 1.5,
-    "goldUsd": 4105.0,
+    "goldUsd": 3821.0,
     "fx": 6.684
   },
   "annual": {
     "year": 2026,
     "cpi": 0.9,
-    "house": -3.65,
+    "house": -3.549999999999997,
     "m2": 7.1,
     "gdp": 4.6,
     "dep": 0.95,
-    "cpiSrc": "NBS 1—11月均值",
-    "houseSrc": "70城 1—10月"
+    "cpiSrc": "NBS 年内均值",
+    "houseSrc": "70城 年内均值"
   },
   "sources": {
-    "cpi": "https://www.stats.gov.cn/sj/zxfbhjd/202612/t20261209_1966050.html",
-    "house": "https://www.stats.gov.cn/sj/zxfb/202611/t20261116_1965836.html",
-    "m2": "http://www.pbc.gov.cn/goutongjiaoliu/113456/113469/2026111315073060062/index.html",
-    "gdp": "https://www.stats.gov.cn/sj/zxfbhjd/202610/t20261019_1965647.html",
-    "dep": "http://www.pbc.gov.cn/zhengcehuobisi/125207/125213/125440/125838/125888/index.html"
+    "cpi": "https://www.stats.gov.cn/sj/zxfb/202612/t20261209_1966050.html",
+    "house": "https://www.stats.gov.cn/sj/zxfb/202612/t20261215_1966077.html",
+    "m2": "http://www.pbc.gov.cn/goutongjiaoliu/113456/113469/2026121415432414320/index.html",
+    "gdp": "https://www.stats.gov.cn/sj/zxfb/202610/t20261020_1965658.html",
+    "gold": "https://raw.githubusercontent.com/datasets/gold-prices/main/data/monthly.csv"
   },
   "notes": {
     "deposit": "0.95% 为主要银行一年期挂牌；PBOC 一年期基准为 1.50%。",
-    "m2": "M2 为 2026 年 10 月官方同比 7.1%；11 月 PBOC 报告尚未发布。",
-    "house": "70 城房价为 2026 年 10 月；11 月通常 15 日左右发布。",
-    "cpiYtd": 0.9
+    "cpiYtd": 0.9,
+    "houseYtd": -3.549999999999997
   },
   "errors": [],
-  "elapsed": 32.4,
+  "elapsed": 34.6,
   "status": "ok"
 }
