@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-15T02:38:13.094028+00:00",
+  "updatedAt": "2026-12-16T01:56:53.338886+00:00",
   "latestMonth": "2026-11",
   "year": 2026,
   "monthly": {
@@ -39,6 +39,6 @@
     "houseYtd": -3.549999999999997
   },
   "errors": [],
-  "elapsed": 34.6,
+  "elapsed": 21.2,
   "status": "ok"
 }
