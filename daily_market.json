@@ -1,9 +1,9 @@
 {
-  "asOf": "2026-12-15",
-  "goldUsd": 3683.94,
-  "oilUsd": 76.35,
-  "ratio": 48.25,
+  "asOf": "2026-12-16",
+  "goldUsd": 3671.94,
+  "oilUsd": 79.1,
+  "ratio": 46.42,
   "live": true,
   "source": "Gold API + CNBC WTI",
-  "goldAt": "2026-12-16T01:56:34Z"
+  "goldAt": "2026-12-17T01:47:06Z"
 }
