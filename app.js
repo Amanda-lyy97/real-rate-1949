@@ -47,6 +47,17 @@
     goldLog: true,
   };
 
+  const STOCK_RETURNS = {
+    1991: 129.41, 1992: 165.57, 1993: 6.84, 1994: -22.30, 1995: -14.29,
+    1996: 65.15, 1997: 30.22, 1998: -3.97, 1999: 19.18, 2000: 51.73,
+    2001: -20.62, 2002: -17.52, 2003: 10.27, 2004: -15.40, 2005: -8.33,
+    2006: 130.43, 2007: 96.66, 2008: -65.39, 2009: 79.98, 2010: -14.31,
+    2011: -21.68, 2012: 3.17, 2013: -6.75, 2014: 52.87, 2015: 9.41,
+    2016: -12.31, 2017: 6.56, 2018: -24.59, 2019: 22.30, 2020: 13.87,
+    2021: 4.80, 2022: -15.13, 2023: -3.70, 2024: 12.67, 2025: 18.41,
+    2026: -8.41,
+  };
+
   const MCD_WINGS = [
     { year: 1998, price: null, kind: '上市', note: '麦辣鸡翅 1998 年上市；1990—1997 年无此产品', url: 'https://www.mcdonalds.com.cn/news/Spicy-McWings-story', src: '麦当劳中国' },
     { year: 1999, price: 7, kind: '报道', note: '深圳，一对 7 元', url: 'http://news.sina.com.cn/society/1999-8-7/4038.html', src: '新浪/中新社 1999-08-07' },
@@ -1095,6 +1106,86 @@
     $('#footerGold').textContent = '$' + Math.round(g.usd) + '/oz';
   }
 
+  /* ---------- inflation categories + asset-reduced inflation ---------- */
+  function assetInflationRows() {
+    return (APP.annual || []).filter(r => r.year >= 1987).map(r => {
+      const stock = isNum(STOCK_RETURNS[r.year]) ? STOCK_RETURNS[r.year] : null;
+      const stockUse = isNum(stock) ? stock : 0;
+      const realInf20 = r.cpi + 0.2 * (isNum(r.house) ? r.house : 0) + 0.2 * stockUse;
+      return Object.assign({}, r, {
+        stock,
+        realInf20,
+        realRate20: (isNum(r.dep) ? r.dep : null) === null ? null : r.dep - realInf20,
+      });
+    });
+  }
+
+  function renderInflationCategories() {
+    const m = latestMonth();
+    const cpi = m ? m.cpi : null;
+    let label = '—';
+    if (isNum(cpi)) {
+      if (cpi < 1) label = '低于 1%：不在五类内（低通胀 / 通缩边缘）';
+      else if (cpi < 3) label = '正通（好通胀）';
+      else if (cpi < 9) label = '高通（常规通胀）';
+      else if (cpi < 10) label = '9%—10%：讲稿未归类';
+      else if (cpi < 20) label = '恶通（坏通胀）';
+      else if (cpi < 99) label = '超通（超级通胀）';
+      else label = '死通（信用重置）';
+    }
+    const el = $('#inflCurrent');
+    if (el) el.innerHTML = '当前 CPI：<b>' + (isNum(cpi) ? fmtSigned(cpi, 1) : '—') + '</b> → ' + label +
+      ' · <a href="https://www.stats.gov.cn/sj/zxfbhjd/202612/t20261209_1966050.html" target="_blank" rel="noopener noreferrer">NBS 11月 ↗</a>';
+  }
+
+  function renderAssetInflationChart() {
+    const el = $('#assetInflationChart');
+    if (!el) return;
+    const rows = assetInflationRows();
+    drawChart(el, {
+      rows,
+      series: [{ key: 'realInf20', label: '实质通胀', color: '#b23b2e', area: true, width: 1.8 }],
+      area: true,
+      areaColor: '#b23b2e',
+      shadeNegative: true,
+      xType: 'year',
+      xStep: 5,
+      yMin: -20,
+      yMax: 30,
+      yStep: 10,
+      events: [
+        { year: 1994, label: '高通胀' },
+        { year: 2007, label: '大牛市' },
+        { year: 2008, label: '金融危机' },
+        { year: 2026, label: '2026' },
+      ],
+      compactEvents: [1994, 2007, 2008, 2026],
+      ariaLabel: '资产还原实质通胀 1987-2026',
+      tooltip: (r) => '<b>' + r.year + ' 年</b>' +
+        '<div class="tip-row"><span>CPI</span><em>' + fmtSigned(r.cpi, 1) + '</em></div>' +
+        '<div class="tip-row"><span>房价同比</span><em>' + (isNum(r.house) ? fmtSigned(r.house, 1) : '—') + '</em></div>' +
+        '<div class="tip-row"><span>上证涨跌</span><em>' + (isNum(r.stock) ? fmtSigned(r.stock, 1) : '—') + '</em></div>' +
+        '<div class="tip-row"><span>实质通胀</span><em>' + fmtSigned(r.realInf20, 1) + '</em></div>'
+    });
+  }
+
+  function renderAssetInflationTable() {
+    const wrap = $('#assetInflationTable');
+    if (!wrap) return;
+    const rows = assetInflationRows().slice().reverse();
+    let html = '<table><thead><tr><th>年份</th><th>CPI</th><th>房价同比</th><th>上证涨跌</th><th>实质通胀</th><th>实质利率</th></tr></thead><tbody>';
+    rows.forEach(r => {
+      html += '<tr class="' + (r.year === 2026 ? 'is-current' : '') + '">' +
+        '<td>' + r.year + '</td><td>' + fmtSigned(r.cpi, 1) + '</td>' +
+        '<td>' + (isNum(r.house) ? fmtSigned(r.house, 1) : '—') + '</td>' +
+        '<td>' + (isNum(r.stock) ? fmtSigned(r.stock, 1) : '—') + '</td>' +
+        '<td class="' + signClass(r.realInf20) + '"><b>' + fmtSigned(r.realInf20, 1) + '</b></td>' +
+        '<td class="' + signClass(r.realRate20) + '">' + fmtSigned(r.realRate20, 1) + '</td></tr>';
+    });
+    html += '</tbody></table>';
+    wrap.innerHTML = html;
+  }
+
   /* ---------- sources / freshness ---------- */
   function renderSources() {
     const src = [
@@ -1174,6 +1265,8 @@
     renderAnnualChart();
     renderMonthlyChart();
     renderHouseChart();
+    renderAssetInflationChart();
+    renderAssetInflationTable();
     renderPriceChart();
     renderMcdPriceChart();
     renderMcdHundredChart();
@@ -1188,6 +1281,7 @@
     renderAnnualCalc();
     renderMonthlyStats();
     renderMonthlyTable();
+    renderInflationCategories();
     renderPurchase();
     renderMcd();
     renderGoldOilStats();
