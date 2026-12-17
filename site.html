@@ -26,6 +26,7 @@
       <a href="#formula" data-nav="formula">公式</a>
       <a href="#annual" data-nav="annual">年度</a>
       <a href="#monthly" data-nav="monthly">月度</a>
+      <a href="#inflation" data-nav="inflation">通胀</a>
       <a href="#purchasing" data-nav="purchasing">价格</a>
       <a href="#goldoil" data-nav="goldoil">金油比</a>
       <a href="#data" data-nav="data">数据</a>
@@ -269,10 +270,63 @@
     </div>
   </section>
 
+  <section class="wrap section" id="inflation">
+    <div class="section-head">
+      <div class="section-kicker">03 / 通胀分类</div>
+      <div>
+        <h2>五类通胀，和一条更极端的算法</h2>
+        <p>通胀分类按 CPI 名义通胀划分；另一套“资产还原”算法，把房价和股市也按 20% 权重还原进实质通胀。两套都保留，不互相替代。</p>
+        <p class="inf-source">观点来源：《资本论》讲义：通胀分类、计算和资本流向、对黄金的看法_21.7.3</p>
+      </div>
+    </div>
+
+    <div class="card inflation-card">
+      <div class="inf-layout">
+        <div>
+          <div class="inf-title">五类通胀 <span>按 CPI 同比</span></div>
+          <div class="inf-classes">
+            <div class="inf-class good"><b>正通</b><small>好通胀</small><strong>1%—3%</strong></div>
+            <div class="inf-class high"><b>高通</b><small>常规通胀</small><strong>3%—9%</strong></div>
+            <div class="inf-class bad"><b>恶通</b><small>坏通胀</small><strong>10%—20%</strong></div>
+            <div class="inf-class super"><b>超通</b><small>超级通胀</small><strong>20%—99%</strong></div>
+            <div class="inf-class death"><b>死通</b><small>信用重置</small><strong>&gt;100%</strong></div>
+          </div>
+          <p class="inf-current" id="inflCurrent">当前 CPI 读取中…</p>
+          <p class="inf-gap">注：讲稿里“高通 3%—9%”“恶通 10%—20%”，9%—10% 与 1% 以下没有单独归类；本页不擅自补类。</p>
+        </div>
+        <div class="inf-formula">
+          <div class="inf-title">资产还原实质通胀 <span>讲课口径</span></div>
+          <div class="formula">实质通胀 = CPI + 20% × 房价涨跌幅 + 20% × 股市涨跌幅<br>实质利率 = 存款利率 − 实质通胀</div>
+          <p>讲稿例子：CPI 5%，房价 +20% → 5 + 4；股市 +15% → 3；实质通胀 = <b>12%</b>。实质负利率 = 0% − 12% = <b>−12%</b>，年初 1 美元年底只剩 0.88。</p>
+          <p class="inf-note">20% 是讲稿对房价、股市的还原系数，不是本页自设权重。</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="card chart-card">
+      <div class="card-head">
+        <div>
+          <h3>资产还原实质通胀 · 1987—2026</h3>
+          <p>CPI + 20%×房价同比 + 20%×上证指数年度涨跌幅</p>
+        </div>
+      </div>
+      <div class="chart-wrap" id="assetInflationChart" role="img" aria-label="资产还原实质通胀 1987-2026"></div>
+      <div class="chart-foot"><span>2026 为年内值：CPI 1—11 月，房价 1—10 月，股市截至 12 月上旬；1987—1990 股市未开市，按 0 处理</span><span>单位：%</span></div>
+    </div>
+
+    <div class="card table-card">
+      <div class="table-head">
+        <div><h3>逐年计算</h3><div class="hint">CPI、房价、股市 → 实质通胀 → 实质利率</div></div>
+      </div>
+      <div class="table-scroll" id="assetInflationTable"></div>
+      <div class="table-note">来源：CPI / 房价 <a href="https://www.stats.gov.cn/sj/zxfbhjd/202612/t20261209_1966050.html" target="_blank" rel="noopener noreferrer">国家统计局</a>；上证指数年度涨跌幅来自 <a href="https://en.wikipedia.org/wiki/Shanghai_Composite_Index" target="_blank" rel="noopener noreferrer">Wikipedia 年度收益表</a>，2026 为年内涨跌幅（<a href="https://www.macrotrends.net/2592/shanghai-composite-index-china-stock-market-chart-data" target="_blank" rel="noopener noreferrer">Macrotrends</a>）。公式和五类通胀划分源自《资本论》讲义：通胀分类、计算和资本流向、对黄金的看法_21.7.3。</div>
+    </div>
+  </section>
+
   <!-- ================= PURCHASING ================= -->
   <section class="wrap section" id="purchasing">
     <div class="section-head">
-      <div class="section-kicker">03 / 价格</div>
+      <div class="section-kicker">04 / 价格</div>
       <div>
         <h2>米、猪肉、电价与平均工资</h2>
         <p>三种价格的年度变化，加上每年平均工资；不合成总量、不设权重，也不计算购买力指数。</p>
@@ -372,7 +426,7 @@
   <!-- ================= GOLD / OIL ================= -->
   <section class="wrap section" id="goldoil">
     <div class="section-head">
-      <div class="section-kicker">04 / 金油比</div>
+      <div class="section-kicker">05 / 金油比</div>
       <div>
         <h2>一盎司黄金，换几桶油</h2>
         <p>金油比 = 黄金美元/盎司 ÷ WTI 原油美元/桶。它不是官方指标，而是观察黄金与工业周期相对强弱的一把尺。从 1949 年算起，黄金先被固定在 35 美元，1971 年后才真正市场化。</p>
@@ -416,7 +470,7 @@
   <!-- ================= DATA ================= -->  <!-- ================= DATA ================= -->
   <section class="wrap section" id="data">
     <div class="section-head">
-      <div class="section-kicker">05 / 数据</div>
+      <div class="section-kicker">06 / 数据</div>
       <div>
         <h2>把口径摊开来看</h2>
         <p>《通论》只给了一个实质利率口径；CPI 与货币扩张是本站另列的对照。房价是资产价格，不再塞进实质利率公式里。</p>
@@ -551,6 +605,10 @@
   <a href="#monthly" data-nav="monthly">
     <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 3v10h10M5 10l2.5-3 2 1.5L13 4" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
     <span>月度</span>
+  </a>
+  <a href="#inflation" data-nav="inflation">
+    <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2.5 11.5 6 7.5l2.5 2L13.5 4.5M10.5 4.5h3v3" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <span>通胀</span>
   </a>
   <a href="#purchasing" data-nav="purchasing">
     <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="8" cy="8" r="5.8" stroke="currentColor" stroke-width="1.2"/><path d="M8 4.8v6.4M6.3 6.2h2.6a1.2 1.2 0 0 1 0 2.4H6.3" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>
